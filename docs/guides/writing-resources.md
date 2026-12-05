@@ -86,6 +86,15 @@ attributes there may only be required/optional, and reach scripts as
 built-in provider attributes (startup_script, timeout, session_*, ... —
 declaring one of those names is a load error).
 
+The exception is the built-in **pass-through** connection arguments, which the
+engine only copies into `$global:ProviderData`: `server`, `username`,
+`password`, `certificate_thumbprint`, `certificate_path`, and
+`certificate_password`. You may redeclare any of them to give it your own
+type, description, `sensitive` flag, and `env` fallback. Your declaration
+replaces the built-in, and its value then arrives as
+`$global:ProviderData.Config.<name>` like any other custom attribute — not at
+the top level of `$global:ProviderData`.
+
 ## The script contract
 
 The engine runs each script in a persistent PowerShell 7 process (the bundled

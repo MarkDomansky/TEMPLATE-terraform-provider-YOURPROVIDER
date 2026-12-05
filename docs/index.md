@@ -51,7 +51,8 @@ resource "yourprovider_example_file" "hello" {
 
 The engine also provides built-in attributes on every derived provider —
 `startup_script`, `shutdown_script`, `timeout`, connection arguments
-(`server`, `username`, `password`, `cert_thumbprint`, `provider_data`,
+(`server`, `username`, `password`, `certificate_thumbprint`,
+`certificate_path`, `certificate_password`, `provider_data`,
 `sensitive_provider_data`), and remote-session arguments (`session_type`
 `winrm`/`ssh`/`vmguest` with `session_host`, `session_username`, ...). With a
 `session_type` set, every script runs on the remote machine. See the
