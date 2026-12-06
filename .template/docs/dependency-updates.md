@@ -131,8 +131,15 @@ activity. If that happens, re-enable the workflow in the Actions tab.
 
 ## Triggering on an engine release
 
-The daily schedule picks up a new engine within a day. To react immediately,
-send a dispatch to the provider repo after the engine publishes:
+The daily schedule picks up a new engine within a day. The engine's release
+workflow also sends an `engine-released` dispatch to every repo listed in its
+[`.github/dependents.txt`](https://github.com/markdomansky/terraform-provider-powershell/blob/beta/.github/dependents.txt),
+so those repos get their PR within minutes. GitHub delivers the dispatch only
+to the workflow file on your **default branch**: if new work lands on `beta`
+and the default is `main`, the workflow runs only after `beta` has been merged
+into `main` at least once. That merge is also what the daily schedule needs.
+
+To trigger a run by hand from anywhere else, send the same dispatch:
 
 ```
 gh api repos/OWNER/terraform-provider-NAME/dispatches -f event_type=engine-released
