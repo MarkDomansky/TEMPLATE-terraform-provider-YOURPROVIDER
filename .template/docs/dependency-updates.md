@@ -113,12 +113,17 @@ gh workflow run 'Dependency Updates'
 The setup is the same as for `template-sync.yml`:
 
 - **Settings → Actions → General → "Allow GitHub Actions to create and approve
-  pull requests"** must be on.
+  pull requests"** should be on. If it is off and there is no token (below),
+  the run still pushes `deps-update`, but GitHub refuses to let it open the PR.
+  The run then opens, or refreshes, a **"Dependency updates available"
+  issue** instead. The issue has the same version table and a one-click link
+  that opens the PR from the branch. A PR you open yourself runs CI normally.
+  The issue closes itself once a PR is open or nothing is outdated any more.
 - **`TFPS_TEMPLATE_SYNC_TOKEN`** (recommended): PRs opened with the default
   `GITHUB_TOKEN` do not trigger CI, and an untested dependency PR defeats the
   purpose. When the secret exists the workflow uses it, and the PR's checks run
-  on their own. This workflow needs only the token's contents and
-  pull-requests permissions. Without the secret, close and reopen the PR to
+  on their own. This workflow needs only the token's contents,
+  pull-requests and issues permissions. Without the secret, close and reopen the PR to
   start CI.
 
 GitHub disables scheduled workflows in public repos after 60 days without
