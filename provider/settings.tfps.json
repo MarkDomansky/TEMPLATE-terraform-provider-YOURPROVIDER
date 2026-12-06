@@ -3,5 +3,5 @@
   "name": "yourprovider",
   "address": "registry.terraform.io/yournamespace/yourprovider",
   "repository": "https://github.com/yourname/terraform-provider-yourprovider",
-  "engine_version": "0.1.0-beta.8"
+  "engine_version": "0.1.0-beta.9"
 }
