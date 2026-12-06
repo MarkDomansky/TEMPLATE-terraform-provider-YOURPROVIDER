@@ -14,4 +14,4 @@ module github.com/markdomansky/template-terraform-provider-yourprovider
 
 go 1.26.2
 
-require github.com/markdomansky/terraform-provider-powershell v0.1.0-beta.7
+require github.com/markdomansky/terraform-provider-powershell v0.1.0-beta.8
