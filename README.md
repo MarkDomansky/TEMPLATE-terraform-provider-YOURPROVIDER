@@ -58,12 +58,12 @@ carrying a `MANAGED FILE` header.
 
 | Path | Owner | Notes |
 |---|---|---|
-| `provider/**` | **You** | Identity, schemas, scripts, unit tests. The sample `example_file` folders get deleted before you publish. |
+| `provider/**` | **You** | Identity, schemas, scripts, unit tests, PowerShell module pins (`modules.json`). The sample `example_file` folders get deleted before you publish. |
 | `docs/**` | **You** | Terraform Registry docs; synced to the repo wiki from `main`. Exception: `docs/guides/writing-resources.md` is managed — the registry publishes it from here. `docs/guides/template-sync.md` ships with a new copy but is *not* managed: keep it or delete it, syncs never restore it. |
 | `examples/**` | **You** | Sample .tf configs. |
 | `tests/e2e/**` | **You** | E2E Pester suites (sample included). |
 | `.template/**` | Managed | Build scripts, test harnesses, release configs, wiki-sync script. |
-| `.github/workflows/*` | Managed | GitHub requires this path; CI/release/wiki-sync/template-sync. |
+| `.github/workflows/*` | Managed | GitHub requires this path; CI/release/wiki-sync/template-sync/dependency-updates. |
 | `main.go`, `go.mod`, `main_test.go` | Managed | The entire Go surface (~50 lines); module root + `go:embed all:provider` pin them here. |
 | `.releaserc.cjs` | Managed | 3-line discovery shim; the real config is `.template/release/releaserc.cjs`. |
 | `.gitignore`, `LICENSE`, `README.md`, `SETUP.md`, `CLAUDE.md` | Managed | Root-level by convention/tooling. For fork-specific ignores, add a `.gitignore` in a subdirectory. |
@@ -80,7 +80,7 @@ about it on the run, in the PR, and in the tracking issue; a
 `TFPS_TEMPLATE_SYNC_TOKEN` secret makes it apply them instead. See
 [docs/guides/template-sync.md](docs/guides/template-sync.md).
 
-## Engine updates
+## Engine and module updates
 
 The engine is a build-time dependency: `provider/settings.tfps.json` says
 `"engine_version": "latest"` (newest GA release, resolved at every build) or
@@ -90,6 +90,12 @@ the engine's GitHub release at package time. Nothing engine-related is
 committed to your repo, and every release zip of *your* provider carries its
 own sidecar copy — fully self-contained, isolated per provider instance at
 runtime (provider aliases give you multiple sidecars/sessions).
+
+PowerShell modules your scripts call are pinned in `provider/modules.json`
+(the versions CI installs and tests against). The daily **Dependency Updates**
+workflow moves an exact engine pin and every module pin forward together, in
+**one** `fix(deps):` PR, so a single release brings the provider current on all
+of them. See [.template/docs/dependency-updates.md](.template/docs/dependency-updates.md).
 
 ## Requirements
 

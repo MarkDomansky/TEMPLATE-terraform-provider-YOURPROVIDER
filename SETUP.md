@@ -141,10 +141,17 @@ manifest); future releases appear automatically.
 
 ## 10. Stay current
 
-- **Engine**: with `"engine_version": "latest"` every build picks up the
-  newest GA engine automatically; pin an exact version in
-  `provider/settings.tfps.json` when you need stability (or a specific
-  `-beta.N` prerelease).
+- **Engine and PowerShell modules**: pin an exact `engine_version` in
+  `provider/settings.tfps.json` (a `-beta.N` prerelease or a GA) and list the
+  modules your scripts call, at the version you test against, in
+  `provider/modules.json`. The daily **Dependency Updates** workflow moves all
+  of those pins forward in **one** `fix(deps):` PR into `beta` — merging it
+  cuts a release that is current on the engine (whose sidecar ships in your
+  zips) and the modules at once, and CI tests the PR against the new module
+  versions. With `"engine_version": "latest"` every build picks up the newest
+  GA engine instead, and the workflow leaves the engine alone. Same one-time
+  settings as the template sync below. Details:
+  `.template/docs/dependency-updates.md`.
 - **Template**: `template-sync.yml` checks on the 1st of each month whether
   the template has managed-file changes this repo lacks. If so, it opens
   (or refreshes) a **"Template updates available" issue** listing the

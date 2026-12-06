@@ -38,3 +38,10 @@ first), but IDEs, `go mod tidy` and plain `go` commands without a go.work do,
 so a stale line shows the wrong engine API. Commit only that one line - not
 the `// indirect` block `go mod tidy` / Update-Engine.ps1 adds, which is
 churn every sync would push into forks.
+
+The Dependency Updates workflow does this for you: in this repo (and only
+here, matched by `TEMPLATE_REPO`) it passes `-SyncGoMod`, so its PR moves
+`engine_version` and the go.mod line together. Forks get the new go.mod line
+from the next template sync, never from their own dependency PRs. The
+template's `provider/modules.json` stays empty, because the sample calls no
+modules.
